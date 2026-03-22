@@ -1,0 +1,15 @@
+# Spring Kafka settings for the demo app.
+# bootstrap-servers: where your Kafka broker listens (Docker or Homebrew on localhost:9092).
+spring:
+  application:
+    name: KafkaDemo
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      # All consumers with this id share work for subscribed topics (load balancing).
+      group-id: demo-group
+      # On first run, read from the beginning of each partition (not only new messages).
+      auto-offset-reset: earliest
+    # Default listener threads for @KafkaListener (also set on the listener annotation).
+    listener:
+      concurrency: 3
